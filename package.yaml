@@ -3,21 +3,34 @@ version:             0.1.0.0
 github:              "vertexclique/reduxwise"
 license:             BSD-3-Clause
 author:              "Theo M. Bulut"
-maintainer:          "vertexclique <ta> gmail <tod> com"
+maintainer:          "vertexclique@gmail.com"
 copyright:           "2025 Theo M. Bulut"
 
 extra-source-files:
 - README.md
 - CHANGELOG.md
 
-# Metadata used when publishing your package
-# synopsis:            Short description of your package
-# category:            Web
+synopsis:            Static analysis tool for Rust embedded systems complexity
+category:            Development, Static Analysis, Embedded
 
-# To avoid duplicated efforts in documentation and dealing with the
-# complications of embedding Haddock markup inside cabal files, it is
-# common to point users to the README.md file.
-description:         Please see the README on GitHub at <https://github.com/githubuser/reduxwise#readme>
+description: |
+  ReduxWise analyzes Rust projects for real-time embedded system scheduling.
+  It detects IO operations, yield points, and computational complexity to help
+  classify functions for embedded schedulers.
+  .
+  Features:
+  .
+  * Analyzes IO operations (I2C, SPI, Flash, UART, Network, ADC, GPIO)
+  * Detects yield points (.await, yield_now)
+  * Measures computational complexity (loops, branches, arithmetic)
+  * Classifies functions as IO-bound or CPU-bound
+  * Generates JSON reports for scheduler integration
+  * Parallel processing for fast analysis
+  .
+  See README for usage examples and documentation.
+
+homepage:            https://github.com/vertexclique/reduxwise
+bug-reports:         https://github.com/vertexclique/reduxwise/issues
 
 dependencies:
 - base >= 4.7 && < 5

@@ -3,3 +3,6 @@
 
 # Any analysis file.
 *analysis.json
+
+# Publishing documentation.
+PUBLISHING.md
