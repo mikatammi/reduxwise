@@ -36,9 +36,9 @@ detectI2C line lineNum =
         , ("i2c.*\\.read", I2CRead, "I2C read", 50)
         , ("i2c.*\\.write", I2CWrite, "I2C write", 50)
         ]
-  in concatMap (\(pat, ioType, desc, weight) ->
+  in concatMap (\(pat, ioOp, desc, weight) ->
        if T.unpack line =~ pat
-       then [IOOperation ioType lineNum desc weight]
+       then [IOOperation ioOp lineNum desc weight]
        else []) patterns
 
 -- | Detect SPI operations
@@ -52,9 +52,9 @@ detectSPI line lineNum =
         , ("\\.send\\s*\\(", SPIWrite, "SPI send", 45)
         , ("\\.receive\\s*\\(", SPIRead, "SPI receive", 45)
         ]
-  in concatMap (\(pat, ioType, desc, weight) ->
+  in concatMap (\(pat, ioOp, desc, weight) ->
        if T.unpack line =~ pat
-       then [IOOperation ioType lineNum desc weight]
+       then [IOOperation ioOp lineNum desc weight]
        else []) patterns
 
 -- | Detect Flash operations
@@ -68,9 +68,9 @@ detectFlash line lineNum =
         , ("\\.program\\s*\\(", FlashWrite, "Flash program", 100)
         , ("flash.*\\.read", FlashRead, "Flash read", 35)
         ]
-  in concatMap (\(pat, ioType, desc, weight) ->
+  in concatMap (\(pat, ioOp, desc, weight) ->
        if T.unpack line =~ pat
-       then [IOOperation ioType lineNum desc weight]
+       then [IOOperation ioOp lineNum desc weight]
        else []) patterns
 
 -- | Detect UART operations
@@ -84,9 +84,9 @@ detectUART line lineNum =
         , ("\\.write_str\\s*\\(", UARTTx, "UART write string", 40)
         , ("\\.read_exact\\s*\\(", UARTRx, "UART read exact", 40)
         ]
-  in concatMap (\(pat, ioType, desc, weight) ->
+  in concatMap (\(pat, ioOp, desc, weight) ->
        if T.unpack line =~ pat
-       then [IOOperation ioType lineNum desc weight]
+       then [IOOperation ioOp lineNum desc weight]
        else []) patterns
 
 -- | Detect Network operations (std library)
@@ -100,9 +100,9 @@ detectNetwork line lineNum =
         , ("\\.send_to\\s*\\(", NetworkTx, "Network send", 80)
         , ("\\.recv_from\\s*\\(", NetworkRx, "Network recv", 80)
         ]
-  in concatMap (\(pat, ioType, desc, weight) ->
+  in concatMap (\(pat, ioOp, desc, weight) ->
        if T.unpack line =~ pat
-       then [IOOperation ioType lineNum desc weight]
+       then [IOOperation ioOp lineNum desc weight]
        else []) patterns
 
 -- | Detect ADC operations
@@ -113,9 +113,9 @@ detectADC line lineNum =
         , ("\\.read_channel\\s*\\(", ADCRead, "ADC read channel", 35)
         , ("\\.convert\\s*\\(", ADCRead, "ADC convert", 35)
         ]
-  in concatMap (\(pat, ioType, desc, weight) ->
+  in concatMap (\(pat, ioOp, desc, weight) ->
        if T.unpack line =~ pat
-       then [IOOperation ioType lineNum desc weight]
+       then [IOOperation ioOp lineNum desc weight]
        else []) patterns
 
 -- | Detect GPIO operations
@@ -127,9 +127,9 @@ detectGPIO line lineNum =
         , ("\\.toggle\\s*\\(", GPIOInterrupt, "GPIO toggle", 30)
         , ("gpio.*\\.read", GPIOInterrupt, "GPIO read", 30)
         ]
-  in concatMap (\(pat, ioType, desc, weight) ->
+  in concatMap (\(pat, ioOp, desc, weight) ->
        if T.unpack line =~ pat
-       then [IOOperation ioType lineNum desc weight]
+       then [IOOperation ioOp lineNum desc weight]
        else []) patterns
 
 -- | Detect standard library IO operations
@@ -143,9 +143,9 @@ detectStdIO line lineNum =
         , ("\\.read_to_string", FlashRead, "Read to string", 35)
         , ("\\.write_all", FlashWrite, "Write all", 100)
         ]
-  in concatMap (\(pat, ioType, desc, weight) ->
+  in concatMap (\(pat, ioOp, desc, weight) ->
        if T.unpack line =~ pat
-       then [IOOperation ioType lineNum desc weight]
+       then [IOOperation ioOp lineNum desc weight]
        else []) patterns
 
 -- | Detect yield points in Rust code
@@ -156,9 +156,9 @@ detectYields line lineNum =
         , ("yield_now\\s*\\(", YieldNow, 8)
         , ("task::yield_now", YieldNow, 8)
         ]
-  in concatMap (\(pat, yieldType, weight) ->
+  in concatMap (\(pat, yieldOp, weight) ->
        if T.unpack line =~ pat
-       then [Yield yieldType lineNum weight]
+       then [Yield yieldOp lineNum weight]
        else []) patterns
 
 -- | Detect computational patterns
@@ -175,9 +175,9 @@ detectComputations line lineNum =
         , ("<<|>>", Bitwise, 0.5)
         , ("f32|f64", FloatingPoint, 5.0)
         ]
-  in concatMap (\(pat, compType, weight) ->
+  in concatMap (\(pat, compOp, weight) ->
        let matches = length (getAllTextMatches (T.unpack line =~ pat) :: [String])
-       in replicate matches (Computation compType lineNum weight)) patterns
+       in replicate matches (Computation compOp lineNum weight)) patterns
 
 -- | Detect function definitions (handles indented functions in traits/impls)
 detectFunctions :: Text -> [(Text, Int, Bool)]
@@ -189,8 +189,6 @@ detectFunctions content =
   in concatMap (\(lineNum, line) ->
        let lineStr = T.unpack line
            matches = lineStr =~ funcPattern :: [[String]]
-       in if not (null matches) && length (head matches) >= 2
-          then let funcName = (head matches) !! 1
-                   isAsync = lineStr =~ asyncPattern :: Bool
-               in [(T.pack funcName, lineNum, isAsync)]
-          else []) lines'
+       in case matches of
+            ((_:name:_):_) -> [(T.pack name, lineNum, lineStr =~ asyncPattern)]
+            _ -> []) lines'

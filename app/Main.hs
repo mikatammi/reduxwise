@@ -3,12 +3,11 @@
 module Main (main) where
 
 import Control.Exception (catch, displayException)
-import Control.Monad (forM)
 import Control.Concurrent.Async (mapConcurrently)
 import System.Exit (exitFailure)
 import System.IO (hPutStrLn, stderr)
 
-import ReduxWise.Analysis.Types (ProjectReport, reportTotalFunctions, reportIOBoundFunctions, reportCPUBoundFunctions)
+import ReduxWise.Analysis.Types (reportTotalFunctions, reportIOBoundFunctions, reportCPUBoundFunctions)
 import ReduxWise.CLI.Parser (Options(..), parseOptions)
 import ReduxWise.Project.Discovery (discoverRustFiles, DiscoveryError)
 import ReduxWise.Rust.Parser (parseRustFile)
@@ -19,7 +18,9 @@ main = do
   opts <- parseOptions
   
   when (optVerbose opts) $ do
-    putStrLn "ReduxWise - Rust Complexity Analyzer"
+    putStrLn "===================================================="
+    putStrLn "======= ReduxWise - Rust Complexity Analyzer ======="
+    putStrLn "===================================================="
     putStrLn $ "Project: " ++ optProjectPath opts
     putStrLn $ "Output: " ++ optOutputFile opts
     unless (null $ optExcludeDirs opts) $

@@ -10,7 +10,6 @@ import Control.Exception (catch, IOException)
 import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Text.IO as TIO
-import Data.List (foldl')
 
 import ReduxWise.Analysis.Types
 import ReduxWise.Rust.Patterns
@@ -27,7 +26,7 @@ parseRustFile path = catch
 
 -- | Analyze a single function
 analyzeFunction :: Text -> (Text, Int, Bool) -> FunctionAnalysis
-analyzeFunction content (funcName, startLine, isAsync) =
+analyzeFunction content (fnName, startLine, isAsync) =
   let endLine = findFunctionEnd content startLine
       funcLines = take (endLine - startLine + 1) $ drop (startLine - 1) (T.lines content)
       funcText = T.unlines funcLines
@@ -61,7 +60,7 @@ analyzeFunction content (funcName, startLine, isAsync) =
       !schedulability = classifyFunction ioTotal compTotal complexityScore
       
   in FunctionAnalysis
-       { funcName = funcName
+       { funcName = fnName
        , funcIsAsync = isAsync
        , funcLineStart = startLine
        , funcLineEnd = endLine
@@ -113,7 +112,7 @@ estimateDepth content =
 
 -- | Classify function based on complexity distribution
 classifyFunction :: Int -> Int -> Int -> Schedulability
-classifyFunction ioTotal compTotal total
+classifyFunction ioTotal _compTotal total
   | total == 0 = Schedulability "low" "balanced"
   | ioPercent > 0.6 = Schedulability "high" "io_bound"
   | ioPercent > 0.3 = Schedulability "medium" "balanced"

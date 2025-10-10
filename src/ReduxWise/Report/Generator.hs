@@ -7,7 +7,6 @@ module ReduxWise.Report.Generator
 
 import Data.Aeson (encode)
 import qualified Data.ByteString.Lazy as BL
-import Data.List (foldl')
 
 import ReduxWise.Analysis.Types
 
