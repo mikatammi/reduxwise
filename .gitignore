@@ -1,0 +1,5 @@
+.stack-work/
+*~
+
+# Any analysis file.
+*analysis.json
