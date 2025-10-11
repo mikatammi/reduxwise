@@ -1,4 +1,4 @@
-<h1 align="center"><img src="art/reduxwise-banner-painted.png"/></h1>
+<h1 align="center"><img src="https://raw.githubusercontent.com/vertexclique/reduxwise/refs/heads/master/art/reduxwise-banner-painted.png"/></h1>
 <div align="center">
  <strong>
     Reduxwise: Static analysis tool for real-time embedded system scheduling in Rust.
