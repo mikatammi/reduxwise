@@ -56,18 +56,18 @@ library
       src
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
-      aeson >=2.0 && <2.3
+      aeson >=2.0 && <2.4
     , async ==2.2.*
     , base >=4.7 && <5
     , bytestring >=0.10 && <0.13
-    , containers >=0.6 && <0.8
+    , containers >=0.6 && <0.9
     , directory ==1.3.*
     , filepath >=1.4 && <1.6
     , mtl >=2.2 && <2.4
-    , optparse-applicative >=0.16 && <0.19
+    , optparse-applicative >=0.16 && <0.20
     , regex-tdfa ==1.3.*
     , text >=1.2 && <2.2
-    , time >=1.9 && <1.15
+    , time >=1.9 && <1.16
     , yaml ==0.11.*
   default-language: Haskell2010
 
@@ -81,19 +81,19 @@ executable reduxwise-exe
       app
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
   build-depends:
-      aeson >=2.0 && <2.3
+      aeson >=2.0 && <2.4
     , async ==2.2.*
     , base >=4.7 && <5
     , bytestring >=0.10 && <0.13
-    , containers >=0.6 && <0.8
+    , containers >=0.6 && <0.9
     , directory ==1.3.*
     , filepath >=1.4 && <1.6
     , mtl >=2.2 && <2.4
-    , optparse-applicative >=0.16 && <0.19
+    , optparse-applicative >=0.16 && <0.20
     , reduxwise
     , regex-tdfa ==1.3.*
     , text >=1.2 && <2.2
-    , time >=1.9 && <1.15
+    , time >=1.9 && <1.16
     , yaml ==0.11.*
   default-language: Haskell2010
 
@@ -108,18 +108,18 @@ test-suite reduxwise-test
       test
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
   build-depends:
-      aeson >=2.0 && <2.3
+      aeson >=2.0 && <2.4
     , async ==2.2.*
     , base >=4.7 && <5
     , bytestring >=0.10 && <0.13
-    , containers >=0.6 && <0.8
+    , containers >=0.6 && <0.9
     , directory ==1.3.*
     , filepath >=1.4 && <1.6
     , mtl >=2.2 && <2.4
-    , optparse-applicative >=0.16 && <0.19
+    , optparse-applicative >=0.16 && <0.20
     , reduxwise
     , regex-tdfa ==1.3.*
     , text >=1.2 && <2.2
-    , time >=1.9 && <1.15
+    , time >=1.9 && <1.16
     , yaml ==0.11.*
   default-language: Haskell2010
